@@ -1,6 +1,6 @@
 package com.champlain.oop2a1;
 import java.time.LocalDate;
-import java.util.regex.Pattern;
+
 /**
  * Represents a person who may purchase a parking pass.
  * Immutable except for parking pass status.
@@ -76,5 +76,33 @@ public class Person {
         if (hasParkingPass) return false;
         hasParkingPass = true;
         return true;
+    }
+
+
+    /**
+     * Very simple email validation without regex.
+     * Checks if it has one '@', not first or last, and a '.' after the '@'.
+     */
+    private boolean isValidEmail(String email) {
+        if (email == null || email.isEmpty()) {
+            return false;
+        }
+
+        int atPos = email.indexOf('@');
+        int dotPos = email.lastIndexOf('.');
+
+        // must have '@' and '.'
+        if (atPos < 1 || dotPos < atPos + 2 || dotPos >= email.length() - 1) {
+            return false;
+        }
+
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + dob + ") - " +
+                emailAddress +
+                (hasParkingPass ? " [Has Parking Pass]" : " [No Parking Pass]");
     }
 }
